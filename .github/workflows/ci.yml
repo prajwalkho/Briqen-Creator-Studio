@@ -1,0 +1,44 @@
+name: Briqen Creator Studio CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    name: Typecheck, Build & Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install FFmpeg for media synthesis tests
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: TypeScript typecheck
+        run: npm run lint
+
+      - name: Production frontend build
+        run: npm run build
+        env:
+          VITE_API_BASE_URL: /api/v1
+          VITE_APP_NAME: Briqen Creator Studio
+
+      - name: Run offline unit tests
+        run: npm run test:unit
+        env:
+          LLM_PROVIDER: mock
+          IMAGE_PROVIDER: mock
+          VIDEO_PROVIDER: mock

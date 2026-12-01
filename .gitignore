@@ -1,0 +1,27 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+venv/
+
+# Build & distribution outputs
+build/
+dist/
+coverage/
+.vercel/
+server.js
+
+# Local generated media & runtime temp files
+storage/objects/
+.briqen-dev.pid
+*.pid
+*.log
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+
+# Environment files (keep only non-secret examples)
+.env
+.env.*
+!.env.example
+!.env.production.example
